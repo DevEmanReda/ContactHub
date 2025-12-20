@@ -166,7 +166,7 @@ header .adduser img{
     gap: 20px;
 }
 
-@media (min-width:320px) and (max-width:1180px){
+@media (min-width:320px) and (max-width:1000px){
     .allcontact{
         flex-direction: column;
         gap: 20px;

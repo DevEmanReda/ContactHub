@@ -126,15 +126,21 @@ function display(list = arrayData){
         let checkHTML = '';
         let star=''
         let heart=''
+        let addstar=`<i class="fa-regular fa-star" ></i>`;
+        let addheart=`<i class="fa-regular fa-heart></i>`
         if(list[i].check.includes("Emergency") && list[i].check.includes("Favorite")) {
             checkHTML = `<p class="fiter-calls d-flex"><i class="fa-solid fa-heart-pulse"></i>Emergency</p>`;
             heart=`<i class="fa-solid fa-heart-pulse"></i>`
             star=`<i class="fa-solid fa-star"></i>`
+            addstar=`<i class="fa-solid fa-star"></i>`
+            addheart=`<i class="fa-solid fa-heart-pulse"></i>`
         }else if(list[i].check.includes("Favorite")){
+            addstar=`<i class="fa-solid fa-star"></i>`
             star=`<i class="fa-solid fa-star"></i>`
         }else if(list[i].check.includes("Emergency")){
             checkHTML = `<p class="fiter-calls d-flex"><i class="fa-solid fa-heart-pulse"></i>Emergency</p>`;
             heart=`<i class="fa-solid fa-heart-pulse"></i>`
+            addheart=`<i class="fa-solid fa-heart-pulse"></i>`
         }
         let groupClass = '';
         switch(list[i].group.trim().toLowerCase()){
@@ -193,8 +199,8 @@ function display(list = arrayData){
             <abbr title="Email"><i class="fa-solid fa-envelope"></i></abbr>
         </div>
         <div class="d-flex gap-2">
-            <abbr title="Favorite"><i class="fa-regular fa-star"></i></abbr>
-            <abbr title="Emergency"><i class="fa-regular fa-heart"></i></abbr>
+            <abbr title="Favorite">${addstar}</abbr>
+            <abbr title="Emergency">${addheart}</abbr>
             <abbr title="Edit"><i class="fa-solid fa-pen" onclick="editfun(${list[i].pID})"></i></abbr>
             <abbr title="Delete"><i class="fa-solid fa-trash" onclick="deletefun(${list[i].pID})"></i></abbr>
         </div>
@@ -367,29 +373,18 @@ let filteremergency= document.querySelector('.emergCalss')
 let filterfavArr=arrayData.filter(item => item.check.includes("Favorite"));
 let filteremergencyArr=arrayData.filter(item => item.check.includes("Emergency"));
 
-function filterfun(){
+function renderCalls(arr, container, typeText) {
     let box = '';
 
-    if(filterfavArr.length == 0){
-        box = `<p class="text-center mt-4">No favorites yet</p>`;
+    if (arr.length === 0) {
+        box = `
+            <p class="text-center mt-4">
+                No ${typeText} contacts yet
+            </p>`;
     } else {
-        for(let i = 0; i < filterfavArr.length; i++){
+        for (let i = 0; i < arr.length; i++) {
 
-            let star = '';
-            let heart = '';
-            let checkHTML = '';
-
-            if(filterfavArr[i].check.includes("Favorite") && filterfavArr[i].check.includes("Emergency")) {
-                star = `<i class="fa-solid fa-star"></i>`;
-                heart = `<i class="fa-solid fa-heart-pulse"></i>`;
-                checkHTML = `<p class="fiter-calls d-flex"><i class="fa-solid fa-heart-pulse"></i>Emergency</p>`;
-            } else if(filterfavArr[i].check.includes("Favorite")) {
-                star = `<i class="fa-solid fa-star"></i>`;
-            } else if(filterfavArr[i].check.includes("Emergency")) {
-                heart = `<i class="fa-solid fa-heart-pulse"></i>`;
-                checkHTML = `<p class="fiter-calls d-flex"><i class="fa-solid fa-heart-pulse"></i>Emergency</p>`;
-            }
-            let firstName = filterfavArr[i].Name
+            let firstName = arr[i].Name
                 .split(' ')
                 .map(word => word[0])
                 .join('')
@@ -402,8 +397,8 @@ function filterfun(){
                             <div class="contain-name">
                                 <div class="name">${firstName}</div>
                                 <div class="txt-name">
-                                    <h5>${filterfavArr[i].Name}</h5>
-                                    <p>${filterfavArr[i].phone}</p>
+                                    <h5>${arr[i].Name}</h5>
+                                    <p>${arr[i].phone}</p>
                                 </div>
                             </div>
                             <div><i class="fa-solid fa-phone"></i></div>
@@ -414,78 +409,35 @@ function filterfun(){
         }
     }
 
-    filterFavourite.innerHTML = box;
+    container.innerHTML = box;
 }
+
+
+function filterfun() {
+    filterfavArr = arrayData.filter(item =>
+        item.check.includes("Favorite")
+    );
+
+    renderCalls(filterfavArr, filterFavourite, "favorite");
+}
+
 filterfun()
 
 // Emergency
-function filteremergencyfun(){
-    let box = '';
+function filteremergencyfun() {
+    filteremergencyArr = arrayData.filter(item =>
+        item.check.includes("Emergency")
+    );
 
-    if(filteremergencyArr.length == 0){
-        box = `<p class="text-center mt-4">No favorites yet</p>`;
-    } else {
-        for(let i = 0; i < filteremergencyArr.length; i++){
-
-            let star = '';
-            let heart = '';
-            let checkHTML = '';
-
-            if(filteremergencyArr[i].check.includes("Favorite") && filteremergencyArr[i].check.includes("Emergency")) {
-                star = `<i class="fa-solid fa-star"></i>`;
-                heart = `<i class="fa-solid fa-heart-pulse"></i>`;
-                checkHTML = `<p class="fiter-calls d-flex"><i class="fa-solid fa-heart-pulse"></i>Emergency</p>`;
-            } else if(filteremergencyArr[i].check.includes("Favorite")) {
-                star = `<i class="fa-solid fa-star"></i>`;
-            } else if(filteremergencyArr[i].check.includes("Emergency")) {
-                heart = `<i class="fa-solid fa-heart-pulse"></i>`;
-                checkHTML = `<p class="fiter-calls d-flex"><i class="fa-solid fa-heart-pulse"></i>Emergency</p>`;
-            }
-            let firstName = filteremergencyArr[i].Name
-                .split(' ')
-                .map(word => word[0])
-                .join('')
-                .toUpperCase();
-
-            box += `
-                <div class="contain-fav">
-                    <div class="calls">
-                        <div class="contain-calling">
-                            <div class="contain-name">
-                                <div class="name">${firstName}</div>
-                                <div class="txt-name">
-                                    <h5>${filteremergencyArr[i].Name}</h5>
-                                    <p>${filteremergencyArr[i].phone}</p>
-                                </div>
-                            </div>
-                            <div><i class="fa-solid fa-phone"></i></div>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-    }
-
-    filteremergency.innerHTML = box;
+    renderCalls(filteremergencyArr, filteremergency, "emergency");
 }
+
 filteremergencyfun()
-
-
-
-
-
-
-
-
-
-
-
 
 
 SaveBtn.addEventListener("click",getdata)
 updateBtn.addEventListener("click",updatefun)
 searchInput.addEventListener("input",searchFun)
-
 
 // validation 
 

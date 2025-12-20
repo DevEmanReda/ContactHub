@@ -308,10 +308,13 @@ function updatefun(e){
     filterfun()
     // close form
     lightBoxContainer.classList.add('d-none');
+    // change button
+    SaveBtn.classList.remove('d-none')
+    updateBtn.classList.add('d-none')
     // sweetalert
     Swal.fire({
     title: "Updata!",
-    text: "Contact has been ubdated Successfully",
+    text: "Contact has been updated Successfully",
     icon: "success",
     showConfirmButton: false ,
     timer:1500

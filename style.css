@@ -166,18 +166,11 @@ header .adduser img{
     gap: 20px;
 }
 
-@media (min-width:320px) and (max-width:968px){
+@media (min-width:320px) and (max-width:1180px){
     .allcontact{
         flex-direction: column;
         gap: 20px;
     }
-}
-@media (min-width:640px) and (max-width:968px) {
-    .calls{
-        display: grid; 
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    }
-    
 }
 
 .top-heading h1{

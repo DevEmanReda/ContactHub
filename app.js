@@ -127,7 +127,7 @@ function display(list = arrayData){
         let star=''
         let heart=''
         let addstar=`<i class="fa-regular fa-star" ></i>`;
-        let addheart=`<i class="fa-regular fa-heart></i>`
+        let addheart=`<i class="fa-regular fa-heart"></i>`
         if(list[i].check.includes("Emergency") && list[i].check.includes("Favorite")) {
             checkHTML = `<p class="fiter-calls d-flex"><i class="fa-solid fa-heart-pulse"></i>Emergency</p>`;
             heart=`<i class="fa-solid fa-heart-pulse"></i>`
